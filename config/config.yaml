@@ -1,0 +1,33 @@
+model:
+  name: "fraud_detection_xgboost"
+  version: "1.0.0"
+  type: "xgboost"
+  
+training:
+  test_size: 0.2
+  random_state: 42
+  xgboost_params:
+    max_depth: 6
+    learning_rate: 0.1
+    n_estimators: 100
+    objective: "binary:logistic"
+    eval_metric: "auc"
+    scale_pos_weight: 10
+    
+monitoring:
+  drift_threshold: 0.1
+  performance_threshold: 0.8
+  check_interval_hours: 24
+  reference_window_size: 1000
+  current_window_size: 100
+  
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: false
+  
+paths:
+  data_dir: "data"
+  model_dir: "models"
+  logs_dir: "logs"
+  reports_dir: "monitoring/reports"
